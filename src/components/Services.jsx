@@ -18,12 +18,12 @@ function Services() {
       description:
         "Pembangunan gedung komersial, perkantoran, dan fasilitas umum dengan standar tinggi.",
     },
-    {
-      icon: "bi-hammer",
-      title: "Pekerjaan Sipil",
-      description:
-        "Pekerjaan sipil termasuk jalan, jembatan, dan infrastruktur lainnya.",
-    },
+    // {
+    //   icon: "bi-hammer",
+    //   title: "Pekerjaan Sipil",
+    //   description:
+    //     "Pekerjaan sipil termasuk jalan, jembatan, dan infrastruktur lainnya.",
+    // },
     {
       icon: "bi-wrench",
       title: "Pemeliharaan Bangunan",
