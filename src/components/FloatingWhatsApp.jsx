@@ -1,25 +1,44 @@
 function FloatingWhatsApp() {
-  // GANTI NOMOR INI dengan nomor WhatsApp asli perusahaan (format: 628xxx)
-  const phoneNumber = "6285216173239";
+  // ==========================================
+  // ISI NOMOR WHATSAPP DI SINI
+  // Format: 628xxx... (tanpa +, tanpa spasi)
+  // ==========================================
 
-  // Pesan otomatis yang akan muncul saat klien membuka WhatsApp
-  const message =
-    "Halo CV Dwi Jaya, saya ingin berkonsultasi mengenai kebutuhan konstruksi.";
-
-  // Encode pesan agar aman untuk URL
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+  const waList = [
+    {
+      label: "Marketing / Admin", // Nama jabatan/panggilan
+      number: "6281322146630", // Nomor WA 1
+      message:
+        "Halo CV Dwi Jaya, saya ingin bertanya tentang penawaran proyek.",
+    },
+    {
+      label: "Owner / Direksi", // Nama jabatan/panggilan
+      number: "6285216173239", // Nomor WA 2 (GANTI SESUAI ASLI)
+      message: "Halo, saya ingin menghubungi manajemen CV Dwi Jaya.",
+    },
+  ];
 
   return (
-    <a
-      href={whatsappUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="floating-whatsapp"
-      aria-label="Chat WhatsApp dengan PT Dwi Jaya"
-    >
-      <i className="bi bi-whatsapp"></i>
-      <span className="whatsapp-tooltip">Chat dengan Kami</span>
-    </a>
+    <div className="floating-wa-container">
+      {waList.map((wa, index) => {
+        const whatsappUrl = `https://wa.me/${wa.number}?text=${encodeURIComponent(wa.message)}`;
+
+        return (
+          <a
+            key={index}
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="floating-wa-btn"
+            aria-label={`Chat ${wa.label}`}
+          >
+            <i className="bi bi-whatsapp"></i>
+            {/* Tooltip nama orang/jabatan saat hover */}
+            <span className="wa-tooltip">{wa.label}</span>
+          </a>
+        );
+      })}
+    </div>
   );
 }
 
